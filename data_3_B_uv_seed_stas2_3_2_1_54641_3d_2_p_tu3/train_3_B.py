@@ -543,14 +543,15 @@ def train_and_evaluate_from_npy(
             # err_phys = torch.abs((out - y_b) * y_std_t)   # 误差单位 m/s
             # loss = (w * err_phys).sum() / (w.sum() + 1e-8)
             err = torch.abs(y_pred_phys - y_true_phys)
-            under_mask = (y_true_phys >= 8.0) & (y_pred_phys < y_true_phys)
-            asym = torch.where(
-                under_mask,
-                torch.full_like(err, 1.5),
-                torch.ones_like(err)
-            )
+            # under_mask = (y_true_phys >= 8.0) & (y_pred_phys < y_true_phys)
+            # asym = torch.where(
+                # under_mask,
+                # torch.full_like(err, 1.5),
+                # torch.ones_like(err)
+            # )
             
-            loss = (w * asym * err).sum() / (w * asym).sum().clamp_min(1e-8)
+            # loss = (w * asym * err).sum() / (w * asym).sum().clamp_min(1e-8)
+            loss = (w * err).sum() / w.sum().clamp_min(1e-8)
               
             # loss = criterion(out, y_b)
             optimizer.zero_grad()
@@ -587,14 +588,15 @@ def train_and_evaluate_from_npy(
                 # err_phys = torch.abs((out - y_b) * y_std_t)   # 误差单位 m/s
                 # loss = (w * err_phys).sum() / (w.sum() + 1e-8)
                 err = torch.abs(y_pred_phys - y_true_phys)
-                under_mask = (y_true_phys >= 8.0) & (y_pred_phys < y_true_phys)
-                asym = torch.where(
-                    under_mask,
-                    torch.full_like(err, 1.5),
-                    torch.ones_like(err)
-                )
+                # under_mask = (y_true_phys >= 8.0) & (y_pred_phys < y_true_phys)
+                # asym = torch.where(
+                #     under_mask,
+                #     torch.full_like(err, 1.5),
+                #     torch.ones_like(err)
+                # )
                 
-                loss = (w * asym * err).sum() / (w * asym).sum().clamp_min(1e-8)
+                # loss = (w * asym * err).sum() / (w * asym).sum().clamp_min(1e-8)
+                loss = (w * err).sum() / w.sum().clamp_min(1e-8)
                 
                 # loss = criterion(out, y_b)
                 totv += loss.item()
