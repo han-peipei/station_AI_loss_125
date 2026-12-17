@@ -1,0 +1,16 @@
+{
+  "id": "niaosilius/wind-mae-mr-sensitivity-2025",
+  "title": "Wind MAE MR Sensitivity 2025",
+  "code_file": "WindMAEMR.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "niaosilius/stations-2324-select-droptrain-08",
+    "niaosilius/stations-25-train-drop-082"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
